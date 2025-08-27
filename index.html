@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>線上菜單收單系統</title>
+    <!-- 引入 Tailwind CSS CDN 以實現響應式排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .collapse-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .collapse-content.open {
+            max-height: 1000px; /* 足夠大的值，確保內容展開 */
+            transition: max-height 0.5s ease-in;
+        }
+        .item-row {
+            transition: background-color 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 md:p-10">
+
+    <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-xl p-6 sm:p-8">
+        <h1 class="text-3xl sm:text-4xl font-bold text-center text-gray-800 mb-6">線上菜單</h1>
+        <p class="text-center text-gray-500 mb-8">請選擇您想要的餐點並送出訂單。</p>
+
+        <!-- 訂單表單 -->
+        <form id="orderForm" class="space-y-6">
+
+            <!-- 聯絡資訊 -->
+            <div class="bg-gray-50 rounded-lg p-4">
+                <h2 class="text-xl font-semibold mb-2">聯絡資訊</h2>
+                <div class="space-y-4">
+                    <input type="text" id="name" name="name" placeholder="您的姓名" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    <input type="tel" id="phone" name="phone" placeholder="您的電話 (選填)" class="w-full p-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+            <!-- 餐點區塊 -->
+            <div id="menuContainer">
+                <!-- 飲料區塊 -->
+                <div class="menu-category bg-white rounded-lg shadow-sm">
+                    <div class="menu-header cursor-pointer flex items-center justify-between p-4 bg-blue-100 rounded-lg">
+                        <h2 class="text-xl font-semibold text-blue-800">☕️ 飲料</h2>
+                        <span class="collapse-icon text-blue-800 font-bold text-xl">▼</span>
+                    </div>
+                    <div class="collapse-content p-4">
+                        <div class="space-y-4" data-category="飲料">
+                            <!-- 咖啡 -->
+                            <div class="item-row flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200">
+                                <div class="flex items-center space-x-4">
+                                    <span class="text-xl">☕️</span>
+                                    <div>
+                                        <h3 class="font-medium">美式咖啡</h3>
+                                        <p class="text-sm text-gray-500">清爽回甘</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-bold text-gray-800" data-price="60">NT$60</span>
+                                    <div class="flex items-center space-x-1">
+                                        <button type="button" class="btn-minus w-8 h-8 flex items-center justify-center bg-gray-200 text-gray-600 rounded-full hover:bg-gray-300 transition">-</button>
+                                        <input type="number" value="0" min="0" class="item-quantity w-12 text-center bg-transparent border-none focus:outline-none">
+                                        <button type="button" class="btn-plus w-8 h-8 flex items-center justify-center bg-gray-200 text-gray-600 rounded-full hover:bg-gray-300 transition">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 拿鐵 -->
+                            <div class="item-row flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200">
+                                <div class="flex items-center space-x-4">
+                                    <span class="text-xl">🥛</span>
+                                    <div>
+                                        <h3 class="font-medium">特調拿鐵</h3>
+                                        <p class="text-sm text-gray-500">香醇濃郁</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-bold text-gray-800" data-price="75">NT$75</span>
+                                    <div class="flex items-center space-x-1">
+                                        <button type="button" class="btn-minus w-8 h-8 flex items-center justify-center bg-gray-200 text-gray-600 rounded-full hover:bg-gray-300 transition">-</button>
+                                        <input type="number" value="0" min="0" class="item-quantity w-12 text-center bg-transparent border-none focus:outline-none">
+                                        <button type="button" class="btn-plus w-8 h-8 flex items-center justify-center bg-gray-200 text-gray-600 rounded-full hover:bg-gray-300 transition">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 餐點區塊 -->
+                <div class="menu-category mt-4 bg-white rounded-lg shadow-sm">
+                    <div class="menu-header cursor-pointer flex items-center justify-between p-4 bg-blue-100 rounded-lg">
+                        <h2 class="text-xl font-semibold text-blue-800">🍔 餐點</h2>
+                        <span class="collapse-icon text-blue-800 font-bold text-xl">▼</span>
+                    </div>
+                    <div class="collapse-content p-4">
+                        <div class="space-y-4" data-category="餐點">
+                            <!-- 漢堡 -->
+                            <div class="item-row flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200">
+                                <div class="flex items-center space-x-4">
+                                    <span class="text-xl">🍔</span>
+                                    <div>
+                                        <h3 class="font-medium">經典漢堡</h3>
+                                        <p class="text-sm text-gray-500">附薯條</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-bold text-gray-800" data-price="120">NT$120</span>
+                                    <div class="flex items-center space-x-1">
+                                        <button type="button" class="btn-minus w-8 h-8 flex items-center justify-center bg-gray-200 text-gray-600 rounded-full hover:bg-gray-300 transition">-</button>
+                                        <input type="number" value="0" min="0" class="item-quantity w-12 text-center bg-transparent border-none focus:outline-none">
+                                        <button type="button" class="btn-plus w-8 h-8 flex items-center justify-center bg-gray-200 text-gray-600 rounded-full hover:bg-gray-300 transition">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- 雞塊 -->
+                            <div class="item-row flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200">
+                                <div class="flex items-center space-x-4">
+                                    <span class="text-xl">🍗</span>
+                                    <div>
+                                        <h3 class="font-medium">黃金雞塊</h3>
+                                        <p class="text-sm text-gray-500">六塊</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="font-bold text-gray-800" data-price="80">NT$80</span>
+                                    <div class="flex items-center space-x-1">
+                                        <button type="button" class="btn-minus w-8 h-8 flex items-center justify-center bg-gray-200 text-gray-600 rounded-full hover:bg-gray-300 transition">-</button>
+                                        <input type="number" value="0" min="0" class="item-quantity w-12 text-center bg-transparent border-none focus:outline-none">
+                                        <button type="button" class="btn-plus w-8 h-8 flex items-center justify-center bg-gray-200 text-gray-600 rounded-full hover:bg-gray-300 transition">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 總計區塊 -->
+            <div class="flex items-center justify-between bg-gray-100 p-4 rounded-lg mt-6">
+                <span class="text-lg font-semibold text-gray-700">總計：</span>
+                <span id="totalPrice" class="text-3xl font-bold text-blue-600">NT$0</span>
+            </div>
+
+            <!-- 送出按鈕 -->
+            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 px-6 rounded-lg shadow-lg hover:bg-blue-700 transition duration-300 ease-in-out transform hover:scale-105">
+                送出訂單
+            </button>
+
+            <!-- 訊息顯示區 -->
+            <div id="statusMessage" class="text-center mt-4"></div>
+
+        </form>
+    </div>
+
+    <script>
+        // 在此貼上您的 Google Apps Script Web App URL
+        const SCRIPT_URL = 'https://script.google.com/macros/library/d/1o9WcylT-icn0piX3m4Tz4A5vOT8s_xPKBoHybayXSsQZgkUKmIdQ_Q3-/1';
+
+        // 取得所有需要的 DOM 元素
+        const menuHeaders = document.querySelectorAll('.menu-header');
+        const quantityInputs = document.querySelectorAll('.item-quantity');
+        const plusButtons = document.querySelectorAll('.btn-plus');
+        const minusButtons = document.querySelectorAll('.btn-minus');
+        const totalPriceDisplay = document.getElementById('totalPrice');
+        const orderForm = document.getElementById('orderForm');
+        const statusMessage = document.getElementById('statusMessage');
+
+        // 1. 處理可摺疊區塊
+        menuHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('.collapse-icon');
+                content.classList.toggle('open');
+                icon.textContent = content.classList.contains('open') ? '▲' : '▼';
+            });
+            // 預設展開第一個區塊
+            if (header.parentElement.querySelector('.menu-header h2').textContent.includes('飲料')) {
+                header.click();
+            }
+        });
+
+        // 2. 處理數量增減及自動計算
+        function calculateTotal() {
+            let total = 0;
+            // 遍歷每個商品項目
+            document.querySelectorAll('.item-row').forEach(row => {
+                const price = parseInt(row.querySelector('[data-price]').dataset.price);
+                const quantity = parseInt(row.querySelector('.item-quantity').value);
+                if (!isNaN(price) && !isNaN(quantity)) {
+                    total += price * quantity;
+                }
+            });
+            totalPriceDisplay.textContent = `NT$${total}`;
+        }
+
+        // 監聽加號按鈕
+        plusButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const input = button.previousElementSibling;
+                input.value = parseInt(input.value) + 1;
+                calculateTotal();
+            });
+        });
+
+        // 監聽減號按鈕
+        minusButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const input = button.nextElementSibling;
+                const value = parseInt(input.value);
+                if (value > 0) {
+                    input.value = value - 1;
+                    calculateTotal();
+                }
+            });
+        });
+
+        // 監聽手動輸入
+        quantityInputs.forEach(input => {
+            input.addEventListener('input', calculateTotal);
+        });
+
+        // 3. 處理表單送出
+        orderForm.addEventListener('submit', async (e) => {
+            e.preventDefault(); // 防止表單預設送出行為
+
+            statusMessage.textContent = '訂單送出中...';
+            statusMessage.className = 'text-center mt-4 text-blue-500';
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const total = parseInt(totalPriceDisplay.textContent.replace('NT$', ''));
+
+            if (total === 0) {
+                statusMessage.textContent = '請至少選擇一個商品。';
+                statusMessage.className = 'text-center mt-4 text-red-500';
+                return;
+            }
+
+            const items = [];
+            document.querySelectorAll('.menu-category').forEach(category => {
+                const categoryName = category.querySelector('.menu-header h2').textContent.trim().replace(/[\u{1F000}-\u{1F9FF}\u{2000}-\u{2BFF}]/u, '').trim(); // 移除 emoji
+                category.querySelectorAll('.item-row').forEach(row => {
+                    const itemName = row.querySelector('h3').textContent.trim();
+                    const quantity = parseInt(row.querySelector('.item-quantity').value);
+                    if (quantity > 0) {
+                        items.push({
+                            category: categoryName,
+                            name: itemName,
+                            quantity: quantity
+                        });
+                    }
+                });
+            });
+
+            const data = {
+                name: name,
+                phone: phone,
+                items: items,
+                total: total
+            };
+
+            try {
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // 使用 no-cors 模式以避免 CORS 錯誤
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                });
+                
+                // 由於 no-cors 模式無法讀取 response.ok，我們假定成功
+                statusMessage.textContent = '訂單已成功送出！感謝您的訂購。';
+                statusMessage.className = 'text-center mt-4 text-green-500 font-bold';
+                orderForm.reset();
+                calculateTotal();
+
+            } catch (error) {
+                console.error('送出訂單時發生錯誤:', error);
+                statusMessage.textContent = '送出訂單失敗，請稍後再試。';
+                statusMessage.className = 'text-center mt-4 text-red-500';
+            }
+        });
+
+        // 初始計算總價
+        calculateTotal();
+    </script>
+
+</body>
+</html>
